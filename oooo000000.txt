@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POWAR FURNITURE & INTERIORS | Smart Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teak: #2C1E16;
+      --teak-light: #3E2B20;
+      --sand: #EDE6DC;
+      --sand-dark: #DDD2C3;
+      --gold: #C59B48;
+      --white: #FFFFFF;
+      --text: #1F1611;
+      --muted: #6B5B4F;
+      --ok: #1E6B43;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--sand);
+      color: var(--text);
+      padding-bottom: 40px;
+    }
+    header {
+      background: var(--teak);
+      color: var(--sand);
+      padding: 16px 20px;
+      border-bottom: 3px solid var(--gold);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    header h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+    header p { font-size: 12px; color: var(--sand); opacity: 0.9; }
+    .container { max-width: 1100px; margin: 16px auto; padding: 0 12px; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      flex: 1 1 140px;
+      padding: 12px 10px;
+      border: 1px solid var(--teak);
+      background: var(--white);
+      color: var(--teak);
+      font-weight: 600;
+      font-size: 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--teak);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+    .card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 4px 12px rgba(44, 30, 22, 0.08);
+      border: 1px solid var(--sand-dark);
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 17px;
+      color: var(--teak);
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--gold);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: var(--muted); }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #C8B9A6;
+      border-radius: 6px;
+      font-size: 14px;
+      background: #FAF7F2;
+    }
+    .btn {
+      background: var(--teak);
+      color: var(--gold);
+      border: none;
+      padding: 12px 18px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: 12px;
+    }
+    .btn:hover { background: var(--teak-light); }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--teak);
+      margin-left: 8px;
+    }
+    .hidden { display: none; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid var(--sand-dark);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th { background: var(--teak); color: var(--sand); }
+    .total-box {
+      background: #FAF4EA;
+      border-left: 5px solid var(--gold);
+      padding: 14px;
+      margin-top: 14px;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--teak);
+    }
+    .drawing-wrap {
+      background: #FAF7F2;
+      border: 1px dashed var(--teak);
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+      margin-top: 12px;
+      overflow-x: auto;
+    }
+    .qr-card {
+      background: var(--teak);
+      color: var(--sand);
+      padding: 20px;
+      border-radius: 12px;
+      border: 2px solid var(--gold);
+      max-width: 420px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .qr-card img {
+      background: #fff;
+      padding: 8px;
+      border-radius: 8px;
+      margin: 12px auto;
+      display: block;
+    }
+    .marketing-card {
+      background: linear-gradient(145deg, #2C1E16 0%, #4A3222 100%);
+      color: #EDE6DC;
+      border: 3px solid #C59B48;
+      border-radius: 14px;
+      padding: 24px;
+      max-width: 420px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--teak);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .spec-box {
+      background: rgba(237, 230, 220, 0.12);
+      border: 1px solid rgba(197, 155, 72, 0.4);
+      border-radius: 8px;
+      padding: 12px;
+      margin: 14px 0;
+      font-size: 13px;
+      text-align: left;
+      line-height: 1.7;
+    }
+    @media print {
+      header, .tabs, .no-print { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>POWAR FURNITURE &amp; INTERIORS</h1>
+    <p>Sangrul, Karveer, Kolhapur - 416204 | Workshop (No Showroom) | Estd. 1990</p>
+  </div>
+  <div>
+    <p style="font-weight:700; color:#C59B48;">📞 8080100772</p>
+    <p style="font-size:11px;">18mm BWP Marine Ply &amp; Sagwan Specialist</p>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tabs no-print">
+    <button class="tab-btn active" onclick="showTab('tab-design', this)">1. ड्रॉइंग व एस्टिमेट</button>
+    <button class="tab-btn" onclick="showTab('tab-cut', this)">2. कटिंग लिस्ट</button>
+    <button class="tab-btn" onclick="showTab('tab-mark', this)">3. मार्किंग व हार्डवेअर</button>
+    <button class="tab-btn" onclick="showTab('tab-qr', this)">4. QR व केअर कार्ड</button>
+    <button class="tab-btn" onclick="showTab('tab-mkt', this)">5. मार्केटिंग पोस्टर</button>
+  </div>
+
+  <!-- TAB 1: DRAWING & ESTIMATE -->
+  <div id="tab-design" class="tab-pane">
+    <div class="card">
+      <h2>फर्निचर माप आणि मटेरियल सेटिंग</h2>
+      <div class="grid">
+        <div>
+          <label>फर्निचर प्रकार</label>
+          <select id="itemType" onchange="calculateAll()">
+            <option value="Wardrobe">वॉर्डरोब (Wardrobe)</option>
+            <option value="TV Unit">टीव्ही युनिट (TV Unit)</option>
+            <option value="Modular Kitchen">मॉड्युलर किचन (Kitchen)</option>
+            <option value="Cabinet Table">कॅबिनेट टेबल (Cabinet Table)</option>
+            <option value="Wooden Door">सागवानी / BWP दरवाजा (Door)</option>
+          </select>
+        </div>
+        <div>
+          <label>रुंदी / लांबी (फूट)</label>
+          <input type="number" id="widthFt" value="6" min="1" step="0.5" oninput="calculateAll()">
+        </div>
+        <div>
+          <label>उंची (फूट)</label>
+          <input type="number" id="heightFt" value="7" min="1" step="0.5" oninput="calculateAll()">
+        </div>
+        <div>
+          <label>खोली (इंच)</label>
+          <input type="number" id="depthIn" value="24" min="6" step="1" oninput="calculateAll()">
+        </div>
+        <div>
+          <label>मुख्य प्लायवूड</label>
+          <select id="plyType" onchange="calculateAll()">
+            <option value="18mm BWP Marine Ply">18mm BWP Marine Ply</option>
+            <option value="12mm BWP Ply">12mm BWP Ply</option>
+            <option value="25mm BWP Blockboard">25mm BWP Blockboard</option>
+          </select>
+        </div>
+        <div>
+          <label>दर (प्रति चौ. फूट ₹)</label>
+          <input type="number" id="rateSqft" value="1450" min="500" step="50" oninput="calculateAll()">
+        </div>
+        <div>
+          <label>दरवाजे / पल्ले संख्या</label>
+          <input type="number" id="doorsCount" value="4" min="0" max="12" oninput="calculateAll()">
+        </div>
+        <div>
+          <label>ड्रॉवर्स संख्या</label>
+          <input type="number" id="drawersCount" value="2" min="0" max="12" oninput="calculateAll()">
+        </div>
+      </div>
+
+      <div class="no-print">
+        <button class="btn" onclick="calculateAll()">गणना अपडेट करा</button>
+        <button class="btn btn-gold" onclick="window.print()">🖨️ प्रिंट / PDF सेव्ह करा</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2D एलिव्हेशन ड्रॉइंग प्रिव्ह्यू</h2>
+      <div class="drawing-wrap" id="svgContainer"></div>
+    </div>
+
+    <div class="card">
+      <h2>आपली मटेरियल लिस्ट आणि एस्टिमेट</h2>
+      <div id="estimateOutput"></div>
+    </div>
+  </div>
+
+  <!-- TAB 2: CUTTING LIST -->
+  <div id="tab-cut" class="tab-pane hidden">
+    <div class="card">
+      <h2>कटिंग लिस्ट (8×4 फूट स्टँडर्ड शीटनुसार अंदाजित)</h2>
+      <div id="cuttingOutput"></div>
+    </div>
+  </div>
+
+  <!-- TAB 3: MARKING & HARDWARE -->
+  <div id="tab-mark" class="tab-pane hidden">
+    <div class="card">
+      <h2>मार्किंग लेबल आणि हार्डवेअर यादी</h2>
+      <div id="hardwareOutput"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: QR STICKER & CARE CARD -->
+  <div id="tab-qr" class="tab-pane hidden">
+    <div class="card">
+      <h2>कॅबिनेट QR स्टिकर आणि फर्निचर केअर कार्ड</h2>
+      <div id="qrOutput"></div>
+      <div style="text-align:center;" class="no-print">
+        <button class="btn btn-gold" onclick="window.print()">🖨️ QR स्टिकर प्रिंट करा</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 5: MARKETING CARD -->
+  <div id="tab-mkt" class="tab-pane hidden">
+    <div class="card">
+      <h2>Instagram / WhatsApp Status मार्केटिंग कार्ड (किंमत लपवून)</h2>
+      <div id="marketingOutput"></div>
+      <div style="margin-top:14px;">
+        <label>रेडी कॅप्शन (कॉपी करून Instagram / WhatsApp वर टाका):</label>
+        <textarea id="captionBox" rows="4" style="width:100%; padding:10px; border-radius:6px; border:1px solid #C8B9A6; margin-top:6px; font-family:'Montserrat',sans-serif;"></textarea>
+      </div>
+      <div class="no-print" style="text-align:center;">
+        <button class="btn" onclick="copyCaption()">📋 कॅप्शन कॉपी करा</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showTab(tabId, btn) {
+    document.querySelectorAll('.tab-pane').forEach(el => el.classList.add('hidden'));
+    document.getElementById(tabId).classList.remove('hidden');
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function calculateAll() {
+    const item = document.getElementById('itemType').value;
+    const wFt = parseFloat(document.getElementById('widthFt').value) || 0;
+    const hFt = parseFloat(document.getElementById('heightFt').value) || 0;
+    const dIn = parseFloat(document.getElementById('depthIn').value) || 18;
+    const ply = document.getElementById('plyType').value;
+    const rate = parseFloat(document.getElementById('rateSqft').value) || 0;
+    const doors = parseInt(document.getElementById('doorsCount').value) || 0;
+    const drawers = parseInt(document.getElementById('drawersCount').value) || 0;
+
+    const wIn = Math.round(wFt * 12);
+    const hIn = Math.round(hFt * 12);
+    const sqft = +(wFt * hFt).toFixed(2);
+    const baseCost = Math.round(sqft * rate);
+    const sheetsNeeded = Math.max(1, Math.ceil((sqft * 2.1) / 32));
+    const backSheets = Math.max(1, Math.ceil(sqft / 32));
+    const laminateSheets = Math.max(1, Math.ceil((sqft * 1.4) / 32));
+    const edgeBandMeters = Math.round((wFt + hFt) * 3.5);
+    const hingesCount = doors * (hFt >= 6 ? 3 : 2);
+    const channelsPairs = drawers;
+
+    // 1. 2D SVG Drawing
+    const svgW = Math.min(540, Math.max(260, wFt * 65));
+    const svgH = Math.min(340, Math.max(180, hFt * 38));
+    let doorLines = '';
+    if (doors > 0) {
+      const partW = svgW / doors;
+      for (let i = 1; i < doors; i++) {
+        doorLines += `<line x1="${i * partW}" y1="0" x2="${i * partW}" y2="${svgH}" stroke="#2C1E16" stroke-width="2"/>`;
+      }
+      for (let i = 0; i < doors; i++) {
+        const cx = i * partW + partW / 2;
+        doorLines += `<text x="${cx}" y="${svgH / 2}" font-size="11" fill="#6B5B4F" text-anchor="middle">${Math.round(wIn / doors)}"</text>`;
+      }
+    }
+    document.getElementById('svgContainer').innerHTML = `
+      <svg width="${svgW + 80}" height="${svgH + 70}" viewBox="-40 -30 ${svgW + 80} ${svgH + 70}">
+        <rect x="0" y="0" width="${svgW}" height="${svgH}" fill="#EDE6DC" stroke="#2C1E16" stroke-width="3"/>
+        ${doorLines}
+        <text x="${svgW / 2}" y="-12" font-size="13" font-weight="bold" fill="#2C1E16" text-anchor="middle">${wFt} ft (${wIn}") — ${item}</text>
+        <text x="-20" y="${svgH / 2}" font-size="12" font-weight="bold" fill="#2C1E16" text-anchor="middle" transform="rotate(-90, -20, ${svgH / 2})">${hFt} ft (${hIn}")</text>
+        <text x="${svgW / 2}" y="${svgH + 22}" font-size="11" fill="#6B5B4F" text-anchor="middle">खोली (Depth): ${dIn}" | मटेरियल: ${ply}</text>
+      </svg>
+    `;
+
+    // 2. Estimate & Material List
+    document.getElementById('estimateOutput').innerHTML = `
+      <table>
+        <tr><th>तपशील</th><th>प्रमाण / माहिती</th></tr>
+        <tr><td>कामाचा प्रकार</td><td>${item} (${wFt} × ${hFt} फूट, खोली ${dIn}")</td></tr>
+        <tr><td>एकूण क्षेत्रफळ</td><td>${sqft} चौ. फूट (sq.ft)</td></tr>
+        <tr><td>मुख्य प्लायवूड</td><td>${ply} — अंदाजे <b>${sheetsNeeded} शीट्स</b> (8×4 फूट)</td></tr>
+        <tr><td>बॅक पॅनेल (6mm/8mm BWP)</td><td>अंदाजे <b>${backSheets} शीट्स</b></td></tr>
+        <tr><td>सनमायका / लॅमिनेट</td><td>अंदाजे <b>${laminateSheets} शीट्स</b></td></tr>
+        <tr><td>एज बँडिंग टेप (Edge Banding)</td><td>अंदाजे <b>${edgeBandMeters} मीटर</b></td></tr>
+        <tr><td>बिजागर व चॅनेल</td><td>${hingesCount} बिजागर | ${channelsPairs} ड्रॉवर चॅनेल जोडी</td></tr>
+      </table>
+      <div class="total-box">अंदाजित फायनल एस्टिमेट (₹${rate}/sq.ft नुसार): ₹${baseCost.toLocaleString('en-IN')}</div>
+    `;
+
+    // 3. Cutting List
+    const doorWidthIn = doors > 0 ? (wIn / doors).toFixed(1) : wIn;
+    document.getElementById('cuttingOutput').innerHTML = `
+      <table>
+        <tr><th>भाग (Part Name)</th><th>नग (Qty)</th><th>माप (इंचांमध्ये)</th><th>मटेरियल</th></tr>
+        <tr><td>टॉप आणि बॉटम (Top/Bottom)</td><td>2</td><td>${wIn}" × ${dIn}"</td><td>${ply}</td></tr>
+        <tr><td>साईड पॅनेल (Left/Right Side)</td><td>2</td><td>${hIn}" × ${dIn}"</td><td>${ply}</td></tr>
+        <tr><td>मधले शेल्फ्स (Shelves)</td><td>3</td><td>${(wIn - 1.5).toFixed(1)}" × ${(dIn - 1).toFixed(1)}"</td><td>${ply}</td></tr>
+        <tr><td>पल्ले / दरवाजे (Shutters)</td><td>${doors}</td><td>${doorWidthIn}" × ${(hIn - 1).toFixed(1)}"</td><td>${ply}</td></tr>
+        <tr><td>मागील पॅनेल (Back Sheet)</td><td>1</td><td>${wIn}" × ${hIn}"</td><td>6mm/8mm BWP</td></tr>
+      </table>
+    `;
+
+    // 4. Marking & Hardware
+    document.getElementById('hardwareOutput').innerHTML = `
+      <table>
+        <tr><th>कोड / मार्किंग</th><th>हार्डवेअर तपशील</th><th>नग</th></tr>
+        <tr><td>HW-01</td><td>35mm Soft-Close Hinges (0 / 8 / 15-16 क्रॅक गरजेनुसार)</td><td>${hingesCount} नग</td></tr>
+        <tr><td>HW-02</td><td>4" / 5" W Hinges (जड दरवाजे असल्यास)</td><td>गरजेनुसार</td></tr>
+        <tr><td>HW-03</td><td>टेलिस्कोपिक ड्रॉवर चॅनेल (Soft-Close)</td><td>${channelsPairs} जोडी</td></tr>
+        <tr><td>HW-04</td><td>हँडल्स / प्रोफाईल आणि मॅग्नेट कॅचर</td><td>${doors + drawers} नग</td></tr>
+        <tr><td>PART-A</td><td>Top/Bottom मार्किंग लेबल: <b>${item}-TB-01</b></td><td>2 लेबल</td></tr>
+        <tr><td>PART-B</td><td>Side/Shutter मार्किंग लेबल: <b>${item}-SD-02</b></td><td>${doors + 2} लेबल</td></tr>
+      </table>
+    `;
+
+    // 5. QR Sticker
+    const qrText = encodeURIComponent(`POWAR FURNITURE & INTERIORS | Sangrul, Kolhapur | ${item} | ${wFt}x${hFt}ft | ${ply} | Call: 8080100772`);
+    document.getElementById('qrOutput').innerHTML = `
+      <div class="qr-card">
+        <div class="badge">GENUINE QUALITY • ESTD. 1990</div>
+        <h3 style="font-family:'Cinzel',serif; color:#C59B48;">POWAR FURNITURE &amp; INTERIORS</h3>
+        <p style="font-size:12px; margin-top:4px;">सांगरूळ, कोल्हापूर | 📞 8080100772</p>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${qrText}" alt="QR Code" />
+        <p style="font-size:12px;"><b>प्रोजेक्ट:</b> ${item} (${wFt}×${hFt} फूट)</p>
+        <p style="font-size:12px;"><b>मटेरियल:</b> ${ply}</p>
+        <p style="font-size:11px; margin-top:8px; color:#DDD2C3;"><b>केअर टिप:</b> स्वच्छ करण्यासाठी कोरडे किंवा हलके ओले मऊ कापड वापरा. थेट पाण्याचा मारा टाळा.</p>
+      </div>
+    `;
+
+    // 6. Marketing Poster (NO PRICE SHOWN)
+    document.getElementById('marketingOutput').innerHTML = `
+      <div class="marketing-card">
+        <div class="badge">WORKSHOP DIRECT • NO SHOWROOM</div>
+        <h3 style="font-family:'Cinzel',serif; color:#C59B48; font-size:20px;">POWAR FURNITURE &amp; INTERIORS</h3>
+        <p style="font-size:12px; margin-top:4px;">सांगरूळ, कोल्हापूर | Estd. 1990</p>
+        <div class="spec-box">
+          <b>📐 नवीन प्रोजेक्ट डिझाइन:</b> ${item}<br>
+          <b>📏 स्टँडर्ड माप:</b> ${wFt} × ${hFt} फूट (खोली ${dIn}")<br>
+          <b>🪵 मटेरियल:</b> फक्त ${ply}<br>
+          <b>✅ गॅरंटी:</b> प्रत्येक कॅबिनेटवर पारदर्शक QR ट्रॅकिंग व केअर कार्ड!
+        </div>
+        <p style="font-size:14px; font-weight:700; color:#C59B48;">थेट वर्कशॉप रेटसाठी संपर्क: 📞 8080100772</p>
+      </div>
+    `;
+
+    document.getElementById('captionBox').value =
+      `आज सांगरूळ वर्कशॉपमध्ये ${wFt}×${hFt} फुटांच्या ${item} चे डिझाइन आणि कटिंग प्लॅनिंग तयार! फक्त ओरिजिनल ${ply} मध्ये कस्टम काम आणि प्रत्येक फर्निचरवर QR ट्रॅकिंग. थेट वर्कशॉप रेटसाठी आजच कॉल/WhatsApp करा: 8080100772 | Powar Furniture & Interiors, Kolhapur.`;
+  }
+
+  function copyCaption() {
+    const box = document.getElementById('captionBox');
+    box.select();
+    navigator.clipboard.writeText(box.value);
+    alert("कॅप्शन कॉपी झाले! आता Instagram किंवा WhatsApp वर पेस्ट करा.");
+  }
+
+  calculateAll();
+</script>
+</body>
+</html>
